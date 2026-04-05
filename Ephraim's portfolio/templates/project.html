@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container text-center py-5 border-top ">
+    <h1>
+        Projects
+    </h1>
+    <h5 class="fw-normal">
+        Here are some of the projects I've worked on:
+    </h5>
+    <div class="row row-cols-1 row-cols-lg-3 align-items-stretch g-3 py-5">
+        {% for project in student.projects %}
+        <div class="col" >
+            <div class="card h-100 rounded-4 shadow-lg text-left bg-black text-light card-hover">
+                <div class="card-body">  
+                    <h5 class="card-title">{{project.title}}</h5>
+                    <p class="card-text">{{project.description}}</p>
+                    {% for tech in project.tech %}
+                        <span class="btn btn-outline-light btn-sm rounded-3">{{tech}}</span>
+                    {% endfor %}<br><br>
+                    <a href="{{project.github}}" target="_blank" class="btn btn-light ">View on github</a>  
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

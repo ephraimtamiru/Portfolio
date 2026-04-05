@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container px-5 py-5  mb-5 border-top">
+    <h1>
+        {{student.name}}
+    </h1>
+    <p class="fw-normal">
+        {{student.role}}
+    </p>
+    <div class="row">
+            <div class="col-12 col-md-6">
+                <p>{{student.bio}}</p>
+            </div>
+    </div>
+    <h3 class="py-3">
+        Tech Stack
+    </h3>
+    {% for skill in student.skills %}
+        <span class="btn btn-outline-secondary btn-md rounded-3 m-1">{{skill}}</span>
+    {% endfor %}
+</div>
+{% endblock %}

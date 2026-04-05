@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container text-center py-5 border-top ">
+    <h1>What i'm learning</h1>
+    <p class="fw-normal">Here are some subjects i'm learning</p>
+    <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-2 py-5" style="display: inline-flex;">
+        {% for i in student.learning %}
+        <div class="col mb-3">
+            <div class="card h-125 bg-black text-light text-center card-hover" id="card-medium">
+                <div class="card-body">
+                    <p class="card-text">{{i}}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

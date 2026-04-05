@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container text-center py-5 border-top">
+    <h1 class="mb-3">Contact me</h1>
+    <p class="mb-3">Feel free to reach out to me!</p>
+    <div class="row row-cols-lg-3 row-cols-md-3 row-cols-3" style="display: inline-flex;">
+        <div class="col mb-3">
+            <div class="card h-125 bg-black text-light text-center card-hover" id="card-tiny">
+                <div class="card-body">
+                    <p class="card-text">Github</p>
+                    <a href="{{student.github}}" target="_blank"><i class="bi bi-github"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col mb-3">
+            <div class="card w-30 h-125 bg-black text-light text-center card-hover" id="card-tiny">
+                <div class="card-body">
+                    <p class="card-text">Email</p>
+                    <a href="mailto:{{student.email}}"><i class="bi bi-envelope"></i></a>
+                </div>
+            </div>  
+        </div>
+        <div class="col mb-3">
+            <div class="card w-30 h-125 bg-black text-light text-center card-hover" id="card-tiny">
+                <div class="card-body">
+                    <p class="card-text">Phone</p>
+                    <a href="tel:{{student.phone}}"><i class="bi bi-phone"></i></a>
+                </div>
+            </div>  
+        </div>
+    </div>
+
+    <section class="container py-5">
+        <div class="form-container bg-black text-light">
+            <h5 class="py-3">Send a Message</h5>
+            <form action="/contact" method="post" >
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" name="name" id="name" placeholder="Enter Your name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea type="text" name="message" id="message" placeholder="Enter Your message" rows="5" class="form-control" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-dark m-5 card-hover" id="color-grid">Submit message</button>
+            </form>
+        </div>
+    </section>
+</div>
+{% endblock %}
